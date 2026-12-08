@@ -1,0 +1,31 @@
+date,emotional pain,physical pain,location,did i feel pain,did i do something about it,did it prevent me from doing something i otherwise would have
+11/1/26,0,0,,no,no,no
+11/2/26,0,0,,no,no,no
+11/3/26,0,0,,no,no,no
+11/4/26,0,8,breast,yes,no,no
+11/5/26,0,6,breast,yes,pain meds,no
+11/6/26,0,0,,no,no,no
+11/7/26,0,0,,no,no,no
+11/8/26,0,0,,no,no,no
+11/9/26,0,10,breast,yes,pain meds,no
+11/10/26,0,8,breast,yes,no,no
+11/11/26,8,0,,yes,no,yes
+11/12/26,8,0,,yes,no,yes
+11/13/26,8,0,,yes,no,yes
+11/14/26,8,0,,yes,no,yes
+11/15/26,8,2,abdomen,yes,no,yes
+11/16/26,8,8,"abdomen, hives (neck, collar, stomach, elbows)",yes,pain meds,yes
+11/17/26,4,7,abdomen,yes,pain meds,no
+11/18/26,8,5,abdomen,yes,pain meds,no
+11/19/26,0,0,,yes,no,no
+11/20/26,8,4,"throat, head",yes,no,no
+11/21/26,8,6,"throat, head",yes,ibuprofen,no
+11/22/26,10,4,head,yes,no,no
+11/23/26,8,0,,yes,no,no
+11/24/26,7,1,head,yes,no,no
+11/25/26,8,1,head,yes,no,no
+11/26/26,6,3,head,yes,no,no
+11/27/26,2,2,head,yes,no,no
+11/28/26,0,0,,no,no,no
+11/29/26,0,2,"tooth, lymph node",yes,no,no
+11/30/26,0,5,"tooth, lymph node",yes,no,no

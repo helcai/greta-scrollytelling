@@ -9,7 +9,7 @@
 <body>
 
   <!-- title -->
-  <header class="hero">
+  <header class="hero" id="top">
     <p class="label byline">helen cai</p>
     <h1 class="title" aria-label="the miserable experience of being a woman">
       <span>the</span>
@@ -23,6 +23,7 @@
   <!-- part one -->
   <section class="chapter tall">
     <div class="sticky chapter-inner">
+      <div class="chapter-bg paper"></div>
       <p class="label">part one:</p>
       <h2 class="big">meeting greta</h2>
     </div>
@@ -41,13 +42,20 @@
     <div class="scan">
       <div class="sticky scan-stage">
         <div class="scan-figure">
-          <div class="bodies">
-            <img class="base" src="images/body-scans/body-scan-1.png" alt="daily body scan drawings">
+          <div class="scan-card">
+            <div class="bodies paper">
+              <img class="base" src="images/body-scans/body-scan-1.png" alt="outline drawings of a body from the front, back and both sides">
+              <!-- pain spots get added here by script.js -->
+            </div>
+            <div class="scan-header">
+              <p class="scan-title">daily body scan</p>
+              <p class="scan-date">date:<span id="scan-date">11/01</span>/2026</p>
+            </div>
           </div>
           <ul class="legend">
-            <li><img src="images/red.png" alt=""><p>severe pain (7-10 on my pain scale)</p></li>
-            <li><img src="images/orange.png" alt=""><p>moderate pain (4-6 on my pain scale)</p></li>
-            <li><img src="images/yellow.png" alt=""><p>mild pain (0-3 on my pain scale)</p></li>
+            <li><span class="blob severe paper"></span><p>severe pain (7-10 on my pain scale)</p></li>
+            <li><span class="blob moderate paper"></span><p>moderate pain (4-6 on my pain scale)</p></li>
+            <li><span class="blob mild paper"></span><p>mild pain (0-3 on my pain scale)</p></li>
           </ul>
         </div>
         <p class="scan-caption">&amp; so I did. or, I tried to.</p>
@@ -72,14 +80,18 @@
   <!-- report, then the line about greta -->
   <section class="greta tall">
     <div class="sticky greta-inner">
-      <img class="report" src="images/report.png" alt="ultrasound imaging report from september 2020">
+      <div class="report paper">
+        <img src="images/report.png" alt="ultrasound imaging report from september 2020">
+      </div>
       <h2 class="huge greta-line">Greta was the name I gave my tumor.</h2>
     </div>
   </section>
 
   <section class="screen">
     <figure class="text">
-      <img class="ultrasound fade" src="images/ultrasound-5.png" alt="ultrasound of the mass">
+      <div class="ultrasound paper fade">
+        <img src="images/ultrasound-5.png" alt="ultrasound of the mass">
+      </div>
       <figcaption class="fade">She was a little bump on my chest growing at a furious speed and causing a tremendous amount of pain. Before that winter had arrived, I had undergone several tests leading ultimately to surgery. Luckily, her unexpected appearance was met with a swift eviction.</figcaption>
     </figure>
   </section>
@@ -90,25 +102,88 @@
       <div class="text">
         <p>While we never found out what exactly caused her to appear, it was apparent that Greta was taken seriously in a way my period pain never was. All of a sudden, the pain I felt became a “we” issue to figure out, rather than the individual journey I had to face myself before.</p>
         <p>I had scans and consultations and urgency.</p>
-        <p>A cause for the alarm bells to go off. Concern. A plan.</p>
         <p>This was no longer something to “just deal with”. Something that ginger tea wasn’t going to remedy, and no one implied I might be exaggerating due to that little ball of growing mass inside of me.</p>
         <p>I was fortunate to have people who believed me. I had access to care. I got treatment. But that quick treatment was conditional. It only came when there was something so undeniable to point to.</p>
       </div>
     </div>
-    <img class="overlay" src="images/texts-scans-overlay.png" alt="">
-  </section>
-
-  <section class="invisible tall">
-    <div class="sticky invisible-inner">
-      <p class="huge text" id="invisible-line">My pain was left invisible until it refused to remain so.</p>
+    <div class="overlay">
+      <img src="images/texts-scans-overlay.png" alt="">
     </div>
   </section>
 
-  <section class="ending">
+  <!-- hidden line: swipe over it to reveal, then it bleeds out to white -->
+  <section class="invisible tall">
+    <div class="sticky invisible-inner">
+      <div class="invisible-bg paper"></div>
+      <p class="huge text" id="invisible-line">My pain was left invisible until it refused to remain so.</p>
+      <div class="flood"></div>
+    </div>
+  </section>
+
+  <section class="ending ending-one">
     <div class="text">
       <p class="fade">But not all pain announces itself so clearly, so tangibly. That doesn’t make it any less real. Yet, for so many women, that is the threshold that must be crossed before we are taken seriously.</p>
       <h2 class="huge fade">Medical misogyny shows up in the quiet dismissal.</h2>
       <p class="fade">It lives in the assumption that women’s pain is natural, inevitable, and ultimately brushed off. That it is so much more emotional than physical. It perseveres in the normalization of discomfort and lingers in the lag between suffering and diagnosis.</p>
+    </div>
+  </section>
+
+  <!-- my pain data. numbers are in script.js, charts are drawn with d3 in charts.js -->
+  <section class="data">
+    <h2 class="data-title fade">my pain tracking in the month of november 2026</h2>
+
+    <div class="cards fade" id="cards"></div>
+
+    <figure class="chart fade">
+      <figcaption>
+        <h3>pain over time</h3>
+        <p>emotional and physical pain each day, rated 0–10.</p>
+      </figcaption>
+      <ul class="key">
+        <li><span class="line-swatch emotional"></span>emotional pain</li>
+        <li><span class="line-swatch physical"></span>physical pain</li>
+        <li><span class="dot-swatch ring"></span>took something for it</li>
+        <li><span class="dot-swatch"></span>pain stopped me from doing something</li>
+      </ul>
+      <div class="plot" id="line-chart"></div>
+    </figure>
+
+    <figure class="chart fade">
+      <figcaption>
+        <h3>november, day by day</h3>
+        <p>the darker the spot, the worse the pain that day.</p>
+      </figcaption>
+      <ul class="key">
+        <li><span class="blob mini severe"></span>severe (7–10)</li>
+        <li><span class="blob mini moderate"></span>moderate (4–6)</li>
+        <li><span class="blob mini mild"></span>mild (1–3)</li>
+      </ul>
+      <div class="calendars" id="calendars"></div>
+    </figure>
+
+    <figure class="chart fade">
+      <figcaption>
+        <h3>how i responded to my pain</h3>
+        <p>every day i answered three yes/no questions. each band is a group of days with the same three answers.</p>
+      </figcaption>
+      <ul class="key">
+        <li><span class="swatch" style="background: var(--navy)"></span>felt pain, kept going anyway</li>
+        <li><span class="swatch" style="background: var(--blue)"></span>felt pain, and it stopped me</li>
+        <li><span class="swatch" style="background: var(--pale)"></span>no pain</li>
+      </ul>
+      <div class="plot" id="flow-chart"></div>
+    </figure>
+
+    <p class="source">source: my daily pain log, november 1–30, 2026. pain is self-rated from 0 (none) to 10 (worst).</p>
+
+    <details class="table-view">
+      <summary>see all the numbers as a table</summary>
+      <table id="pain-table"></table>
+    </details>
+  </section>
+
+  <section class="ending ending-two">
+    <div class="text">
       <p class="fade">I learned to “deal with it” long before anyone tried to understand it. And in a fucked up way, I just happened to be lucky that, eventually, I didn’t have to anymore. But it shouldn’t take something growing inside of you to make the pain believable.<br>For many women, the pain never becomes visible enough.</p>
       <p class="fade">Conditions such as endometriosis, PCOS, and autoimmune diseases go underdiagnosed or misdiagnosed because they are so routinely dismissed. For decades, women were excluded from clinical trials, leaving men’s bodies to be treated as the default. Symptoms were defined around them, treatments tested on them, dosages calibrated to them. And generalized for everyone else.</p>
       <p class="fade">Even now, medical misogyny still lingers. It doesn’t always look like outright denial, but more often, it looks like being deprioritized and understudied.</p>
@@ -129,7 +204,22 @@
     </div>
   </section>
 
+  <footer class="footer">
+    <a class="label" href="#top">return to top</a>
+  </footer>
+
+  <!-- filter for the "bleed" effect on the invisible line -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <filter id="bleed" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology id="bleed-grow" operator="dilate" radius="0" in="SourceGraphic" result="grown" />
+      <feGaussianBlur id="bleed-blur" in="grown" stdDeviation="0" result="soft" />
+      <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
+    </filter>
+  </svg>
+
   <script src="scrollama.min.js"></script>
+  <script src="d3.min.js"></script>
   <script src="script.js"></script>
+  <script src="charts.js"></script>
 </body>
 </html>
