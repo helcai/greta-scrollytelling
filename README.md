@@ -2,7 +2,6 @@
 
 A scrollytelling essay by Helen Cai about period pain, a tumor I named Greta, and medical misogyny.
 
-Live site: (add your GitHub Pages link here)
 
 ## Running it
 
