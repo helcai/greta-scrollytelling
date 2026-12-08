@@ -278,7 +278,15 @@ function update() {
 }
 
 window.addEventListener("scroll", () => requestAnimationFrame(update));
-window.addEventListener("resize", () => { findCenter(); update(); });
-document.fonts.ready.then(() => { findCenter(); update(); });
+// phones: pin the evidence paragraph once its last line is on screen
+const evidenceInner = document.querySelector(".evidence-inner");
+function setEvidencePin() {
+  const overflow = window.innerHeight - evidenceInner.offsetHeight;
+  evidenceInner.style.setProperty("--pin-top", Math.min(0, overflow) + "px");
+}
+setEvidencePin();
+
+window.addEventListener("resize", () => { findCenter(); setEvidencePin(); update(); });
+document.fonts.ready.then(() => { findCenter(); setEvidencePin(); update(); });
 findCenter();
 update();

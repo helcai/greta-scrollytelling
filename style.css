@@ -805,7 +805,7 @@ html { scroll-behavior: smooth; }
 /* ---------- phones ---------- */
 
 @media (max-width: 760px) {
-  /* phones: body scan on top, then the legend, then the calendar */
+  /* phones: just the body scan with the legend under it (no calendar) */
   .scan-frame {
     --u: 1px;
     left: 0;
@@ -815,38 +815,38 @@ html { scroll-behavior: smooth; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.6vh;
-    padding-top: 15vh;
+    gap: 2vh;
+    padding-top: 17vh;
   }
   .scan-frame > * { position: relative; left: auto; top: auto; translate: none; }
-  .scan-card { order: 1; height: 36vh; }
+  .scan-card { order: 1; height: min(48vh, 110vw); }
   .scan-title { font-size: 13px; }
   .scan-date { font-size: 11px; }
-  .legend { order: 2; gap: 12px; font-size: 10px; }
-  .legend li { width: 84px; }
-  .legend .blob { width: 30px; }
-  .month { order: 3; width: 100%; height: auto; }
-  .month-title { position: static; font-size: 13px; margin-bottom: 0.6vh; }
-  .month-grid {
-    position: static;
-    translate: none;
-    justify-content: center;
-    grid-template-columns: repeat(7, 11vw);
-    gap: 0.4vh 1.5vw;
-    font-size: 14px;
-  }
-  .month-grid span { height: 3.6vh; }
-  .month-grid .date::before { width: min(3.6vh, 9vw); }
+  .legend { order: 2; gap: 16px; font-size: 10px; }
+  .legend li { width: 88px; }
+  .legend .blob { width: 44px; }
+  .month,
   .scan-note { display: none; }
-  .scan-caption { position: absolute; top: auto; bottom: 2vh; left: 50%; translate: -50% 16px; }
+  .scan-caption { position: absolute; top: auto; bottom: 4vh; left: 50%; translate: -50% 16px; }
 
-  /* text is too long to pin on a phone */
-  .evidence-inner {
-    position: relative;
-    height: auto;
-    padding: var(--space-xl) 0 var(--space-l);
+  /* ending: the staircase title sits right under the last paragraph, then
+     moves to the middle of the screen as it snaps back together */
+  .ending-two { padding-bottom: var(--space-m); }
+  .finale-inner {
+    align-items: flex-start;
+    padding-top: var(--space-xs);
   }
-  .overlay { margin-bottom: var(--space-xl); }
+  .finale .title { transition: translate 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  .finale .title:not(.stairs) { translate: 0 calc((100svh - 100%) / 2 - var(--space-xs)); }
+
+  /* the paragraph is taller than a phone screen, so it scrolls until its last
+     line is in view and then pins there (script.js sets --pin-top) while the
+     phone collage scrolls over it */
+  .evidence-inner {
+    height: auto;
+    top: var(--pin-top, 0px);
+    padding: var(--space-l) 0;
+  }
 
   .greta { height: auto; }
   .greta-inner {
