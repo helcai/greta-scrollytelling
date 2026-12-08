@@ -135,7 +135,7 @@ img { display: block; max-width: 100%; }
 }
 
 
-/*  title  */
+/* ---------- title ---------- */
 
 /* positions copied from figma (900px wide box). cqw = 1% of the box width,
    so the whole title scales together and always fits in 900px */
@@ -194,7 +194,7 @@ img { display: block; max-width: 100%; }
 .loaded .hero .title span:nth-child(5) { transition-delay: 0.56s; }
 
 
-/*  part one  */
+/* ---------- part one ---------- */
 
 .chapter { height: 320vh; }
 .chapter-inner {
@@ -332,13 +332,22 @@ img { display: block; max-width: 100%; }
 }
 .bodies .blob.on { opacity: 1; }
 
+.scan-side { width: 105px; }
+.scan-note {
+  margin-top: var(--space-m);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #666;
+}
 .legend {
   list-style: none;
   width: 105px;
   display: flex;
   flex-direction: column;
-  gap: min(3vh, 28px);
-  padding-top: 7vh;
+  gap: min(2.4vh, 24px);
+  padding-top: 3vh;
   font-family: var(--mono);
   font-size: var(--xs);
   letter-spacing: 0;
@@ -350,7 +359,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
 }
 .legend .blob {
-  width: min(100px, 10vh);
+  width: min(100px, 8vh);
   aspect-ratio: 1;
   margin-bottom: 4px;
 }
@@ -373,6 +382,7 @@ img { display: block; max-width: 100%; }
 .steps {
   position: relative;
   margin-top: -100vh;
+  pointer-events: none; /* so the body scan underneath can be hovered */
 }
 .step { height: 100vh; }
 .step[data-step="november"] { height: 320vh; }
@@ -483,6 +493,20 @@ figcaption { margin-top: var(--space-l); }
   margin: 0 auto;
   padding: var(--space-xxxl) 0 0;
 }
+.data-intro {
+  margin-top: var(--space-l);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.data-meta {
+  margin-top: var(--space-m);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #444;
+}
 .data-title {
   font-family: var(--mono);
   font-size: var(--body);
@@ -497,7 +521,7 @@ figcaption { margin-top: var(--space-l); }
   justify-content: center;
   gap: var(--space-l);
   margin: var(--space-l) auto 0;
-  max-width: 830px;
+  max-width: calc(3 * 250px + 2 * var(--space-l));
 }
 .card {
   width: 250px;
@@ -726,6 +750,12 @@ html { scroll-behavior: smooth; }
   }
   .legend li { width: 88px; }
   .legend .blob { width: 44px; }
+  .scan-side { width: auto; }
+  .scan-note {
+    max-width: 300px;
+    margin: var(--space-xs) auto 0;
+    text-align: center;
+  }
 
   /* text is too long to pin on a phone */
   .evidence-inner {
@@ -756,9 +786,6 @@ html { scroll-behavior: smooth; }
   .card-value { font-size: 28px; }
   .calendars { grid-template-columns: 1fr; }
 
-  /* charts would get too small to read, so let them scroll sideways */
-  .plot { overflow-x: auto; }
-  .plot svg { min-width: 640px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

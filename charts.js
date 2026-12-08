@@ -34,8 +34,12 @@ function whenVisible(el, fn) {
 
 const tip = d3.select("body").append("div").attr("class", "tip");
 
+// on phones a tap shows the tooltip and it stays until you tap somewhere else
+let lastPointer = "mouse";
+
 // rows are [value, label, color?, dashed?]
 function showTip(event, title, rows) {
+  lastPointer = event.pointerType || "mouse";
   tip.html("");
   tip.append("p").attr("class", "tip-title").text(title);
   rows.forEach(([value, label, color, dashed]) => {
@@ -55,9 +59,13 @@ function moveTip(event) {
   if (y + box.height > window.innerHeight - 8) y = event.clientY - box.height - 16;
   tip.style("left", x + "px").style("top", y + "px");
 }
-function hideTip() {
+function hideTip(force) {
+  if (lastPointer === "touch" && force !== true) return;
   tip.classed("on", false);
 }
+document.addEventListener("pointerdown", (event) => {
+  if (!event.target.closest(".plot, .calendars, .bodies")) hideTip(true);
+});
 
 
 
@@ -124,17 +132,42 @@ whenVisible(document.getElementById("cards"), () => {
 });
 
 
+// split text into lines of at most `max` characters
+function wrapText(text, max) {
+  const lines = [];
+  text.split(" ").forEach((word) => {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + word).length <= max) lines[lines.length - 1] = last + " " + word;
+    else lines.push(word);
+  });
+  return lines;
+}
+
+// charts are drawn at the real width of their box, so text stays the same
+// size on every screen. `animate` is false when redrawing after a resize
+const chartWidth = (id) => Math.max(300, document.getElementById(id).clientWidth);
+
+
 // ---------- chart 1: parallel sets ----------
 
-function drawFlows() {
-  const W = 900, H = 470, top = 96, bottom = 44, gap = 18, barW = 10;
+function drawFlows(animate) {
+  const W = chartWidth("flow-chart");
+  const small = W < 600;
   const questions = [
-    { key: "felt", text: ["did i feel pain?"] },
-    { key: "didSomething", text: ["did i do", "something about it?"] },
-    { key: "stopped", text: ["did it stop me from", "doing something?"] },
+    { key: "felt", text: "did i feel pain?" },
+    { key: "didSomething", text: "did i do something about it?" },
+    { key: "stopped", text: "did it stop me from doing something?" },
   ];
+  // each question gets a third of the width
+  const maxChars = Math.max(10, Math.floor(W / 3 / 8.6) - 1);
+  questions.forEach((q) => { q.lines = wrapText(q.text, Math.min(maxChars, 20)); });
+  const labelLines = d3.max(questions, (q) => q.lines.length);
 
-  const x = d3.scalePoint().domain(d3.range(questions.length)).range([60, W - 60]);
+  const H = small ? 420 : 470, bottom = 44, gap = 18, barW = 10;
+  const top = 50 + labelLines * 17;
+  const side = small ? 6 : 60;
+
+  const x = d3.scalePoint().domain(d3.range(questions.length)).range([side, W - side]);
   const h = d3.scaleLinear().domain([0, days.length]).range([0, H - top - bottom - gap]);
 
   // group days that gave the same three answers
@@ -165,6 +198,7 @@ function drawFlows() {
       });
   });
 
+  d3.select("#flow-chart").selectAll("*").remove();
   const svg = d3.select("#flow-chart").append("svg")
     .attr("viewBox", `0 0 ${W} ${H}`)
     .attr("role", "img")
@@ -216,7 +250,7 @@ function drawFlows() {
       bands.transition().duration(150).style("opacity", 0.3);
       d3.select(this).interrupt().style("opacity", 1);
     })
-    .on("pointermove", (event, g) => showTip(event, dayList(g.days), [[`${g.size} days`, describe(g), color(kind(g))]]))
+    .on("pointermove pointerdown", (event, g) => showTip(event, dayList(g.days), [[`${g.size} days`, describe(g), color(kind(g))]]))
     .on("pointerleave", () => {
       bands.transition().duration(150).style("opacity", 1);
       hideTip();
@@ -230,12 +264,13 @@ function drawFlows() {
     const lx = a === 0 ? x(a) - barW / 2 : a === 2 ? x(a) + barW / 2 : x(a);
     const g = svg.append("g").attr("font-size", 13).attr("text-anchor", anchor);
 
+    // bottom-align the questions so their last lines sit on the same row
     g.append("text")
-      .attr("y", q.text.length > 1 ? 18 : 35)
+      .attr("y", 18 + (labelLines - q.lines.length) * 17)
       .attr("font-size", 14)
       .attr("font-weight", 700)
       .selectAll("tspan")
-      .data(q.text)
+      .data(q.lines)
       .join("tspan")
       .attr("x", lx)
       .attr("dy", (t, i) => (i ? 17 : 0))
@@ -248,21 +283,28 @@ function drawFlows() {
     g.append("text").attr("x", lx).attr("y", noTop + h(no) + 22).attr("class", no ? "" : "muted").text(`no · ${no}`);
   });
 
-  whenVisible(svg.node(), () => {
-    reveal.transition().duration(1400).ease(d3.easeCubicInOut).attr("width", W);
-  });
+  if (animate) {
+    whenVisible(svg.node(), () => {
+      reveal.transition().duration(1400).ease(d3.easeCubicInOut).attr("width", W);
+    });
+  } else {
+    reveal.attr("width", W);
+  }
 }
 
 
 // ---------- chart 2: pain over time ----------
 
-function drawLines() {
-  const W = 900, H = 380, m = { top: 16, right: 16, bottom: 80, left: 40 };
+function drawLines(animate) {
+  const W = chartWidth("line-chart");
+  const small = W < 600;
+  const H = small ? 320 : 380, m = { top: 16, right: 16, bottom: 80, left: small ? 30 : 40 };
   const plotBottom = H - m.bottom;
 
   const x = d3.scaleLinear().domain([1, 30]).range([m.left, W - m.right]);
   const y = d3.scaleLinear().domain([0, 10]).range([plotBottom, m.top]);
 
+  d3.select("#line-chart").selectAll("*").remove();
   const svg = d3.select("#line-chart").append("svg")
     .attr("viewBox", `0 0 ${W} ${H}`)
     .attr("role", "img")
@@ -277,7 +319,7 @@ function drawLines() {
   svg.append("g")
     .attr("class", "axis")
     .attr("transform", `translate(0,${plotBottom})`)
-    .call(d3.axisBottom(x).tickValues([1, 8, 15, 22, 29]).tickFormat((d) => `nov ${d}`).tickSize(0).tickPadding(12))
+    .call(d3.axisBottom(x).tickValues(small ? [1, 15, 29] : [1, 8, 15, 22, 29]).tickFormat((d) => `nov ${d}`).tickSize(0).tickPadding(12))
     .call((g) => g.select(".domain").remove());
 
   const line = (key) => d3.line().x((d) => x(d.day)).y((d) => y(d[key])).curve(d3.curveMonotoneX)(days);
@@ -310,7 +352,7 @@ function drawLines() {
 
   // pain stopped me, in a strip under the chart
   const stripY = plotBottom + 50;
-  svg.append("text").attr("x", m.left - 10).attr("y", stripY + 4).attr("text-anchor", "end").attr("font-size", 12).attr("class", "muted").text("stopped me");
+  svg.append("text").attr("x", m.left).attr("y", stripY + 4).attr("font-size", 12).attr("class", "muted").text("stopped me");
   svg.append("g")
     .selectAll("circle")
     .data(days.filter((d) => d.stopped))
@@ -336,7 +378,7 @@ function drawLines() {
     .attr("fill", "transparent")
     .on("pointerenter", () => hover.style("display", null))
     .on("pointerleave", () => { hover.style("display", "none"); hideTip(); })
-    .on("pointermove", (event) => {
+    .on("pointermove pointerdown", (event) => {
       const [px] = d3.pointer(event);
       const d = days[Math.max(0, Math.min(29, Math.round(x.invert(px)) - 1))];
       hair.attr("x1", x(d.day)).attr("x2", x(d.day));
@@ -352,6 +394,7 @@ function drawLines() {
     });
 
   // draw the lines in when the chart scrolls into view
+  if (!animate) { rings.style("opacity", 1); return; }
   whenVisible(svg.node(), () => {
     const len = physical.node().getTotalLength();
     physical
@@ -390,7 +433,7 @@ function drawCalendars() {
     cells.append("span").attr("class", "day-num").text((d) => d.day);
 
     cells
-      .on("pointermove", (event, d) => {
+      .on("pointermove pointerdown", (event, d) => {
         showTip(event, `nov ${d.day}`, [[`${d[key]} / 10`, key + " pain" + (key === "physical" && d.location ? ` (${d.location})` : "")]]);
       })
       .on("pointerleave", hideTip);
@@ -429,7 +472,42 @@ function drawTable() {
     .text((v) => v);
 }
 
-drawFlows();
-drawLines();
+// ---------- body scan hover ----------
+// lists every day that has a spot under the cursor
+function bodyScanHover() {
+  const bodies = document.querySelector(".bodies");
+  const handler = (event) => {
+    const under = document.elementsFromPoint(event.clientX, event.clientY)
+      .filter((el) => el.matches(".bodies .blob.on"));
+    const dayNums = [...new Set(under.map((el) => +el.dataset.day))].sort((a, b) => a - b);
+    if (!dayNums.length) { hideTip(true); return; }
+    const rows = dayNums.map((n) => {
+      const d = days[n - 1];
+      return [`${d.physical} / 10`, `nov ${n} · ${d.location}`];
+    });
+    const title = dayNums.length > 1 ? `${dayNums.length} days of pain here` : `nov ${dayNums[0]}`;
+    showTip(event, title, rows);
+  };
+  bodies.addEventListener("pointermove", handler);
+  bodies.addEventListener("pointerdown", handler);
+  bodies.addEventListener("pointerleave", () => hideTip());
+}
+
+bodyScanHover();
+drawFlows(true);
+drawLines(true);
 drawCalendars();
 drawTable();
+
+// redraw the svg charts at the new width when the window size changes
+let lastWidth = window.innerWidth;
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    drawFlows(false);
+    drawLines(false);
+  }, 200);
+});

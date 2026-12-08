@@ -110,6 +110,7 @@ days.forEach((d) => {
         const s = grow[kind];
         const blob = document.createElement("span");
         blob.className = `blob ${kind}`;
+        blob.dataset.day = d.day;
         blob.style.left = ((x + w / 2 - (w * s) / 2) / BOX_W) * 100 + "%";
         blob.style.top = ((y + h / 2 - (h * s) / 2) / BOX_H) * 100 + "%";
         blob.style.width = ((w * s) / BOX_W) * 100 + "%";
