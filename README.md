@@ -2,6 +2,7 @@
 
 A scrollytelling essay by Helen Cai about period pain, a tumor I named Greta, and medical misogyny. It also includes a month of my own pain tracking from November 2026.
 
+Live site:(https://helcai.github.io/greta-scrollytelling/)
 
 ## Running it
 
@@ -21,7 +22,7 @@ Open `index.html` in a browser. Nothing needs to be installed, and everything (l
   - `body-scans/body-scan-1.png`, the body outline drawing
   - `report.png`, the imaging report
   - `ultrasound-5.png`, the ultrasound
-  - `texts-scans-overlay.png`, the collage of texts, calendar invites and scans
+  - `texts-scans-overlay-computer.png` and `texts-scans-overlay-phone.png`, the collage of texts, calendar invites and scans (the phone one is used on screens 760px wide or less)
   - `paper-texture.png`, the paper texture used on images and charts
 
 ## How it works

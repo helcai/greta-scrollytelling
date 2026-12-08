@@ -123,8 +123,19 @@ days.forEach((d) => {
   blobsByDay.push(blobs);
 });
 
+// calendar that fills in alongside the body scans. november 1, 2026 is a sunday
+const monthGrid = document.getElementById("month-grid");
+monthGrid.innerHTML =
+  ["S", "M", "T", "W", "TH", "F", "S"].map((d) => `<span>${d}</span>`).join("") +
+  days.map((d) => `<span class="date">${d.day}</span>`).join("");
+const dateCells = [...monthGrid.querySelectorAll(".date")];
+
 // show every day up to and including `day`
 function showUpTo(day) {
+  dateCells.forEach((cell, i) => {
+    cell.classList.toggle("past", i < day);
+    cell.classList.toggle("today", i === day - 1);
+  });
   shownDay = day;
   blobsByDay.forEach((blobs, i) => blobs.forEach((b) => b.classList.toggle("on", i < day)));
   dateLabel.textContent = "11/" + pad(Math.max(1, day));

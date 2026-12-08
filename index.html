@@ -41,7 +41,19 @@
 
     <div class="scan">
       <div class="sticky scan-stage">
-        <div class="scan-figure">
+        <!-- laid out like the figma frame (1512 x 1171) and scaled to fit the screen -->
+        <div class="scan-frame">
+          <ul class="legend">
+            <li><span class="blob severe paper"></span><p>severe pain (7-10 on my pain scale)</p></li>
+            <li><span class="blob moderate paper"></span><p>moderate pain (4-6 on my pain scale)</p></li>
+            <li><span class="blob mild paper"></span><p>mild pain (1-3 on my pain scale)</p></li>
+          </ul>
+
+          <div class="month">
+            <p class="month-title">november 2026</p>
+            <div class="month-grid" id="month-grid"><!-- filled in by script.js --></div>
+          </div>
+
           <div class="scan-card">
             <div class="bodies paper">
               <img class="base" src="images/body-scans/body-scan-1.png" alt="outline drawings of a body from the front, back and both sides">
@@ -52,16 +64,10 @@
               <p class="scan-date">date:<span id="scan-date">11/01</span>/2026</p>
             </div>
           </div>
-          <div class="scan-side">
-            <ul class="legend">
-              <li><span class="blob severe paper"></span><p>severe pain (7-10 on my pain scale)</p></li>
-              <li><span class="blob moderate paper"></span><p>moderate pain (4-6 on my pain scale)</p></li>
-              <li><span class="blob mild paper"></span><p>mild pain (1-3 on my pain scale)</p></li>
-            </ul>
-            <p class="scan-note">physical pain from my daily pain log, nov 1–30, 2026. scroll to move through the month. hover a spot for details.</p>
-          </div>
+
+          <p class="scan-note">physical pain from my daily pain log, nov 1–30, 2026. scroll to move through the month. hover a spot for details.</p>
+          <p class="scan-caption">&amp; so I did. or, I tried to.</p>
         </div>
-        <p class="scan-caption">&amp; so I did. or, I tried to.</p>
       </div>
 
       <!-- empty divs scrollama uses as steps -->
@@ -110,8 +116,12 @@
         <p>I was fortunate to have people who believed me. I had access to care. I got treatment. But that quick treatment was conditional. It only came when there was something so undeniable to point to.</p>
       </div>
     </div>
+    <!-- the phone version of the collage is used on narrow screens -->
     <div class="overlay">
-      <img src="images/texts-scans-overlay.png" alt="">
+      <picture>
+        <source media="(max-width: 760px)" srcset="images/texts-scans-overlay-phone.png">
+        <img src="images/texts-scans-overlay-computer.png" alt="">
+      </picture>
     </div>
   </section>
 
